@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Главная страница репозитория</title>
+</head>
+<body>
+
+    <h1>Добро пожаловать в репозиторий</h1>
+
+    <p>Здесь вы можете хранить и управлять вашими файлами</p>
+    <h2>О проекте</h2>
+    <p>Создаю собственный репозитарий xD</p>
+
+    <br>
+    <a href="{% url 'repoz:create' %}">
+        <button>Добавить файл</button>
+    </a>
+
+    <hr>
+
+    <h2>Список элементов в репозитории</h2>
+    {% if doc %}
+        <ul>
+            {% for item in doc %}
+                <li>
+                    <a href="{% url 'repoz:storage' item.id %}">
+                        <strong>{{ item.file_storage }}</strong>
+                    </a>
+                    - {{ item.opisanie }}
+                    <br>
+                    <small>Создан: {{ item.date_create }} | Обновлен: {{ item.date_update }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Элементов пока нет</p>
+    {% endif %}
+
+</body>
+</html>

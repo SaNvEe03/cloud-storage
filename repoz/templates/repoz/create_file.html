@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавление в репозиторий</title>
+</head>
+<body>
+    <h1>Добавить новый элемент в репозиторий</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div>
+            <label for="id_file_storage">Название файла:</label>
+            <input type="text" name="file_storage" id="id_file_storage" class="form-input" maxlength="50">
+        </div>
+
+        <div>
+            <label for="id_opisanie">Описание:</label>
+            <input type="text" name="opisanie" id="id_opisanie" class="form-input" maxlength="200">
+        </div>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <br>
+    <a href="/">На главную</a>
+
+    <hr>
+
+    <h2>Список папок</h2>
+    {% if doc %}
+        <ul>
+            {% for item in doc %}
+                <li>
+                    <strong>{{ item.file_storage }}</strong> - {{ item.opisanie }}
+                    <br>
+                    <small>Создан: {{ item.date_create }} | Обновлен: {{ item.date_update }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Элементов пока нет</p>
+    {% endif %}
+</body>
+</html>

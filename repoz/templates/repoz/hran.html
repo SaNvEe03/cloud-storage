@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ file.file_storage }} - Репозиторий</title>
+</head>
+<body>
+    <h1>{{ file.file_storage }}</h1>
+
+    <p><strong>Описание:</strong> {{ file.opisanie }}</p>
+    <p><strong>Дата создания:</strong> {{ file.date_create }}</p>
+    <p><strong>Дата обновления:</strong> {{ file.date_update }}</p>
+
+    <hr>
+
+    <h2>Загрузить файлы в это хранилище</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="files" multiple>
+        <button type="submit">Загрузить</button>
+    </form>
+
+    <hr>
+
+    <h2>Содержимое хранилища</h2>
+    {% if file.soderzhanie_set.all %}
+        <ul>
+            {% for item in file.soderzhanie_set.all %}
+                <li>
+                    <a href="{{ item.files.url }}" download>{{ item.files.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Файлов пока нет</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'repoz:home' %}">На главную</a>
+    <br>
+    <a href="{% url 'repoz:create' %}">Добавить новый элемент</a>
+</body>
+</html>
