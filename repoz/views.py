@@ -7,6 +7,7 @@ from .models import  File_Repoz , Soderzhanie
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import authenticate, login, logout
+from storages.backends.s3boto3 import S3Boto3Storage
 
 
 @login_required
@@ -32,6 +33,7 @@ def create_storage(request):
 @login_required   
 def storage(request , file_storage):
     storage = get_object_or_404(File_Repoz , id =file_storage )
+    
     if request.method == 'POST':
         files = request.FILES.getlist('files')
         for f in files:
@@ -71,4 +73,3 @@ def login_user(request):
 # def logout_view(request):
 #     logout(request)
 #     return redirect('register/login')
-

@@ -28,7 +28,9 @@
         <ul>
             {% for item in file.soderzhanie_set.all %}
                 <li>
-                    <a href="{{ item.files.url }}" download>{{ item.files.name }}</a>
+                    <form method="get" action="{{ item.files.url }}" style="display: inline;">
+                        <button type="submit" download="{{ item.files.name }}">Скачать {{ item.files.name }}</button>
+                    </form>
                 </li>
             {% endfor %}
         </ul>

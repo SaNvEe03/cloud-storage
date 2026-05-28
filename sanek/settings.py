@@ -135,22 +135,17 @@ LOGIN_REDIRECT_URL = 'home'
 LOGIN_URL = '/login/'
 LOGOUT_REDIRECT_URL = '/login/'
 
+  
 
-# AWS_ACCESS_KEY_ID = 'alexandr'    
-# AWS_SECRET_ACCESS_KEY = '1079400038AA' 
-# AWS_STORAGE_BUCKET_NAME = 'first-s3-holder'    
-# AWS_S3_ENDPOINT_URL = 'http://localhost:9000'   
-
-# AWS_S3_USE_SSL = False 
 DEFAULT_FILE_STORAGE = 'storages.backends.s3.S3Storage'
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             "endpoint_url": "http://127.0.0.1:9000",  
-            "access_key": "alexandr",
-            "secret_key": "1079400038AA",
-            "bucket_name": "first-s3-holder",
+            "access_key": "sanvee",
+            "secret_key": "1079400038QQ",
+            "bucket_name": "second-s3-holder",
             "file_overwrite": False,
         },
     },
