@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ storage.name }} — Хранилище</title>
+</head>
+<body>
+    <h1>{{ storage.name }}</h1>
+
+    <p><strong>Описание:</strong> {{ storage.description }}</p>
+    <p><strong>Создано:</strong> {{ storage.created_at }}</p>
+    <p><strong>Обновлено:</strong> {{ storage.updated_at }}</p>
+
+    <hr>
+
+    <h2>Загрузить файлы</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="files" multiple>
+        <button type="submit">Загрузить</button>
+    </form>
+
+    <hr>
+
+    <h2>Содержимое хранилища</h2>
+    {% if storage.storageitem_set.all %}
+        <ul>
+            {% for item in storage.storageitem_set.all %}
+                <li>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <form method="get" action="{{ item.file.url }}" style="display: inline;">
+                            <button type="submit">Скачать {{ item.file.name }}</button>
+                        </form>
+
+                        <form method="post" action="{% url 'storage:delete_file' item.id %}" style="display: inline;"
+                              onsubmit="return confirm('Удалить файл?');">
+                            {% csrf_token %}
+                            <button type="submit" style="background-color: #ff4444; color: white; border: none; padding: 5px 10px; cursor: pointer;">
+                                Удалить
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Файлов пока нет</p>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'storage:home' %}">На главную</a>
+    &nbsp;|&nbsp;
+    <a href="{% url 'storage:create' %}">Создать хранилище</a>
+</body>
+</html>

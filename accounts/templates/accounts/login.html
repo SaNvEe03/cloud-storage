@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+</head>
+<body>
+    <h2>Вход</h2>
+    <form method="post">
+        {% csrf_token %}
+        <p>
+            <label>Имя пользователя:</label>
+            <input type="text" name="username" required>
+        </p>
+        <p>
+            <label>Пароль:</label>
+            <input type="password" name="password" required>
+        </p>
+        <button type="submit">Войти</button>
+    </form>
+
+    <br>
+    <a href="{% url 'accounts:register' %}">
+        <button type="button">Зарегистрироваться</button>
+    </a>
+</body>
+</html>

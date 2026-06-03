@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать хранилище</title>
+</head>
+<body>
+    <h1>Создать новое хранилище</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div>
+            <label for="id_name">Название:</label>
+            <input type="text" name="name" id="id_name" class="form-input" maxlength="50">
+        </div>
+
+        <div>
+            <label for="id_description">Описание:</label>
+            <input type="text" name="description" id="id_description" class="form-input" maxlength="200">
+        </div>
+
+        <button type="submit">Создать</button>
+    </form>
+
+    <br>
+    <a href="{% url 'storage:home' %}">На главную</a>
+</body>
+</html>
