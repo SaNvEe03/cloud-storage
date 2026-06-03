@@ -21,13 +21,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-+v6&mct=rll&0_=!q9#9umfa0!j9oj)^8u(2#hrda!jb7k0sf8'
+SECRET_KEY = os.getenv("django_secret_key_cloude_store")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+INTERNAL_IPS = [
+    # ...
+    "127.0.0.1",
+    # ...
+]
 
 # Application definition
 
@@ -38,8 +42,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'repoz', 
+    'repoz',
+    'reg', 
     'storages',
+    "debug_toolbar",
+    
 ]
 
 MIDDLEWARE = [
@@ -50,6 +57,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "debug_toolbar.middleware.DebugToolbarMiddleware",
 ]
 
 ROOT_URLCONF = 'sanek.urls'
@@ -77,8 +85,12 @@ WSGI_APPLICATION = 'sanek.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv("db_name"),         
+        'USER': os.getenv("db_user"),         
+        'PASSWORD': os.getenv("db_password"),    
+        'HOST': 'localhost',          
+        'PORT': '54608',               
     }
 }
 
@@ -118,6 +130,7 @@ USE_I18N = True
 
 USE_TZ = True
 
+STATIC_URL = "static/"
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
@@ -131,9 +144,9 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-LOGIN_REDIRECT_URL = 'home'
+LOGIN_REDIRECT_URL = 'repoz:home'
 LOGIN_URL = '/login/'
-LOGOUT_REDIRECT_URL = '/login/'
+LOGOUT_REDIRECT_URL = 'reg:login'
 
   
 
@@ -143,10 +156,10 @@ STORAGES = {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             "endpoint_url": "http://127.0.0.1:9000",  
-            "access_key": "sanvee",
-            "secret_key": "1079400038QQ",
+            "access_key": os.getenv('access_key_django_s3'),
+            "secret_key": os.getenv('secret_key_django_s3'),
             "bucket_name": "second-s3-holder",
-            "file_overwrite": False,
+            "file_overwrite": True,
         },
     },
     "staticfiles": {
